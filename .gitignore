@@ -18,3 +18,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Downloaded cell libraries (see benchmarks/common.py)
+.cache/

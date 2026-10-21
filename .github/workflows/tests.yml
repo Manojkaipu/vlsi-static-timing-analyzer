@@ -15,9 +15,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Cache Nangate 45nm library
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: nangate45-90e9816
+      - name: Download Nangate 45nm library
+        run: python benchmarks/common.py
       - name: Run unit tests
         run: python -m unittest discover -s tests -t . -v
       - name: Run CLI on the examples
         run: |
           python -m vlsi_sta analyze examples/c17.bench examples/sample.lib
           python -m vlsi_sta analyze examples/rca4.bench examples/sample.lib
+          python -m vlsi_sta analyze examples/c17.bench .cache/nangate45_typ.lib.gz
+      - name: Run ISCAS-85 benchmarks
+        run: |
+          python benchmarks/run_iscas85.py --repeat 1
+          python benchmarks/shortcut_error.py
