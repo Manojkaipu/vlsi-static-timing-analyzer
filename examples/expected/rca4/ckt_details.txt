@@ -1,0 +1,49 @@
+9 primary inputs
+5 primary outputs
+8 XOR gates
+8 AND gates
+4 OR gates
+
+Fanin...
+XOR-p0: INPUT-a0, INPUT-b0
+XOR-s0: XOR-p0, INPUT-cin
+AND-g0: INPUT-a0, INPUT-b0
+AND-t0: XOR-p0, INPUT-cin
+OR-c1: AND-g0, AND-t0
+XOR-p1: INPUT-a1, INPUT-b1
+XOR-s1: XOR-p1, OR-c1
+AND-g1: INPUT-a1, INPUT-b1
+AND-t1: XOR-p1, OR-c1
+OR-c2: AND-g1, AND-t1
+XOR-p2: INPUT-a2, INPUT-b2
+XOR-s2: XOR-p2, OR-c2
+AND-g2: INPUT-a2, INPUT-b2
+AND-t2: XOR-p2, OR-c2
+OR-c3: AND-g2, AND-t2
+XOR-p3: INPUT-a3, INPUT-b3
+XOR-s3: XOR-p3, OR-c3
+AND-g3: INPUT-a3, INPUT-b3
+AND-t3: XOR-p3, OR-c3
+OR-c4: AND-g3, AND-t3
+
+Fanout...
+XOR-p0: XOR-s0, AND-t0
+XOR-s0: OUTPUT-s0
+AND-g0: OR-c1
+AND-t0: OR-c1
+OR-c1: XOR-s1, AND-t1
+XOR-p1: XOR-s1, AND-t1
+XOR-s1: OUTPUT-s1
+AND-g1: OR-c2
+AND-t1: OR-c2
+OR-c2: XOR-s2, AND-t2
+XOR-p2: XOR-s2, AND-t2
+XOR-s2: OUTPUT-s2
+AND-g2: OR-c3
+AND-t2: OR-c3
+OR-c3: XOR-s3, AND-t3
+XOR-p3: XOR-s3, AND-t3
+XOR-s3: OUTPUT-s3
+AND-g3: OR-c4
+AND-t3: OR-c4
+OR-c4: OUTPUT-c4
