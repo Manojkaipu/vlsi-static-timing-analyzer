@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Reports written to the working directory by the CLI
+/ckt_details.txt
+/ckt_traversal.txt
+/delay_LUT.txt
+/slew_LUT.txt
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
