@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlsi-sta"
+version = "0.1.0"
+description = "Static timing analysis for ISCAS .bench circuits using NLDM lookup tables"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Manoj Kaipu" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["eda", "vlsi", "static-timing-analysis", "nldm", "liberty"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.scripts]
+vlsi-sta = "vlsi_sta.cli:main"
+
+[tool.setuptools]
+packages = ["vlsi_sta"]
