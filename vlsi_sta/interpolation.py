@@ -11,19 +11,25 @@ def bilinear_interpolate(
     x_vals: list[float],
     y_vals: list[float],
     table: list[list[float]],
+    extrapolate: bool = False,
 ) -> float:
     """Interpolate ``table`` (indexed ``table[i][j]`` by ``x_vals[i]``, ``y_vals[j]``) at (x, y).
 
-    Points outside the table are clamped to its edge rather than extrapolated.
+    Points outside the table are clamped to its edge by default. With
+    ``extrapolate=True`` the edge segments are extended linearly instead, which
+    is what OpenSTA and commercial timers do.
     """
     if not x_vals or not y_vals or not table:
         raise ValueError("cannot interpolate an empty lookup table")
 
-    x = min(max(x, x_vals[0]), x_vals[-1])
-    y = min(max(y, y_vals[0]), y_vals[-1])
-
-    i = _segment(x, x_vals)
-    j = _segment(y, y_vals)
+    if extrapolate:
+        i = _outer_segment(x, x_vals)
+        j = _outer_segment(y, y_vals)
+    else:
+        x = min(max(x, x_vals[0]), x_vals[-1])
+        y = min(max(y, y_vals[0]), y_vals[-1])
+        i = _segment(x, x_vals)
+        j = _segment(y, y_vals)
     i2 = min(i + 1, len(x_vals) - 1)
     j2 = min(j + 1, len(y_vals) - 1)
 
@@ -50,3 +56,12 @@ def _segment(value: float, axis: list[float]) -> int:
     while i < len(axis) - 1 and not (axis[i] <= value <= axis[i + 1]):
         i += 1
     return i
+
+
+def _outer_segment(value: float, axis: list[float]) -> int:
+    """Like ``_segment``, but values beyond either end map to the edge interval."""
+    if len(axis) < 2 or value <= axis[0]:
+        return 0
+    if value >= axis[-1]:
+        return len(axis) - 2
+    return _segment(value, axis)

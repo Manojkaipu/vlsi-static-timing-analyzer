@@ -6,7 +6,9 @@ from collections import Counter
 from pathlib import Path
 
 from .bench import Netlist
+from .liberty_timing import FALL, RISE, LibertyTimingReport
 from .nldm import Cell
+from .techmap import MappedNetlist
 from .timing import TimingReport
 
 _RULE = "------------------------------------------------"
@@ -71,6 +73,43 @@ def write_timing_report(netlist: Netlist, report: TimingReport, path: str | Path
     for name in netlist.gates:
         lines.append(f"{netlist.label(name)}: {report.slack[name] * 1000:.5f} ps")
     lines += ["", "Critical path:", ", ".join(critical_path_labels(netlist, report))]
+    _write(path, "\n".join(lines) + "\n")
+
+
+def mapped_path_labels(mapped: MappedNetlist, report: LibertyTimingReport) -> list[str]:
+    """Critical path as ``INPUT-3^``, ``NAND2_X1-11v``, ..., ``OUTPUT-22^``."""
+    drivers = mapped.driver()
+    labels = []
+    for point in report.critical_path:
+        edge = "^" if point.transition == RISE else "v"
+        inst = drivers.get(point.net)
+        labels.append(f"{inst.cell if inst else 'INPUT'}-{point.net}{edge}")
+    if report.critical_path:
+        last = report.critical_path[-1]
+        labels.append(f"OUTPUT-{last.net}{'^' if last.transition == RISE else 'v'}")
+    return labels
+
+
+def write_mapped_timing_report(
+    mapped: MappedNetlist, report: LibertyTimingReport, path: str | Path
+) -> None:
+    """Circuit delay, per-net rise/fall arrival, slew and slack, and the critical path, in ps."""
+    drivers = mapped.driver()
+    lines = [f"Circuit delay: {report.circuit_delay * 1000:.5f}ps", "", "Net timing:"]
+    lines.append(
+        f"{'net':<24}{'cell':<12}{'arrival ^':>12}{'arrival v':>12}"
+        f"{'slew ^':>10}{'slew v':>10}{'slack':>12}"
+    )
+    for net in report.arrival:
+        inst = drivers.get(net)
+        arr, slew = report.arrival[net], report.slew[net]
+        lines.append(
+            f"{net:<24}{inst.cell if inst else 'INPUT':<12}"
+            f"{arr[RISE] * 1000:>12.3f}{arr[FALL] * 1000:>12.3f}"
+            f"{slew[RISE] * 1000:>10.3f}{slew[FALL] * 1000:>10.3f}"
+            f"{report.slack[net] * 1000:>12.3f}"
+        )
+    lines += ["", "Critical path:", ", ".join(mapped_path_labels(mapped, report))]
     _write(path, "\n".join(lines) + "\n")
 
 

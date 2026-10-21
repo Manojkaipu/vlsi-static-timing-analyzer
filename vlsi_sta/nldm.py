@@ -23,8 +23,10 @@ class LookupTable:
     index_2: list[float]        # load capacitance (fF)
     values: list[list[float]]   # values[i][j] at (index_1[i], index_2[j])
 
-    def lookup(self, input_slew: float, load_cap: float) -> float:
-        return bilinear_interpolate(input_slew, load_cap, self.index_1, self.index_2, self.values)
+    def lookup(self, input_slew: float, load_cap: float, extrapolate: bool = False) -> float:
+        return bilinear_interpolate(
+            input_slew, load_cap, self.index_1, self.index_2, self.values, extrapolate
+        )
 
 
 @dataclass
