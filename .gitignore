@@ -21,3 +21,12 @@ Thumbs.db
 
 # Downloaded cell libraries (see benchmarks/common.py)
 .cache/
+
+# Web UI
+web/frontend/node_modules/
+web/frontend/dist/
+web/backend/db.sqlite3
+
+# Secrets
+.env
+*.env
