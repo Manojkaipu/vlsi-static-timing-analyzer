@@ -6,8 +6,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) has no Python 3.9 build, which pyproject.toml still supports.
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.9", "3.11", "3.13"]
     steps:
@@ -33,3 +35,33 @@ jobs:
         run: |
           python benchmarks/run_iscas85.py --repeat 1
           python benchmarks/shortcut_error.py
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Nangate 45nm library
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: nangate45-90e9816
+      - name: Download Nangate 45nm library
+        run: python benchmarks/common.py
+      - name: Install backend dependencies
+        run: pip install -r web/backend/requirements.txt
+      - name: Run backend tests
+        working-directory: web/backend
+        run: python manage.py test timing_api -v 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/frontend/package-lock.json
+      - name: Build frontend
+        working-directory: web/frontend
+        run: |
+          npm ci
+          npm run build
