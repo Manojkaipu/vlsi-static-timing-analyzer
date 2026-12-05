@@ -238,4 +238,8 @@ table.data tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--accent);
 .markdown.stale { opacity: 0.5; }
 .markdown h1, .markdown h2, .markdown h3 { font-size: 1rem; margin-top: 1rem; }
 .markdown code { background: var(--accent-wash); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.markdown table { border-collapse: collapse; margin: 0.6rem 0; font-size: 0.86rem; }
+.markdown th, .markdown td { border-bottom: 1px solid var(--grid); padding: 0.3rem 0.8rem 0.3rem 0; text-align: left; }
+.markdown th { color: var(--ink-2); font-weight: 600; border-bottom-color: var(--axis); }
+.markdown td { font-variant-numeric: tabular-nums; }
 .markdown footer { margin-top: 1rem; font-size: 0.8rem; border-top: 1px solid var(--grid); padding-top: 0.5rem; }
