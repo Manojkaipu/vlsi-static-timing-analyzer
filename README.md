@@ -217,6 +217,12 @@ Critical path:
 INPUT-3, NAND-11, NAND-16, NAND-22, OUTPUT-22
 ```
 
+### Web UI
+
+[`web/`](web/) has a browser front end: upload a netlist and a library, explore slack on an
+interactive timing graph with the critical path highlighted, and get an LLM explanation of the
+path. It uses a Django REST backend and a React/Redux frontend; see [`web/README.md`](web/README.md).
+
 ## Project layout
 
 ```text
@@ -239,6 +245,7 @@ benchmarks/
 examples/
   c17.bench, rca4.bench, sample.lib (synthetic 7-cell library), expected/ reports
 tests/               unit tests, regression tests, OpenSTA reference test
+web/                 Django REST API + React/Redux UI (see web/README.md)
 ```
 
 ## Testing
