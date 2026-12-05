@@ -1,7 +1,7 @@
 # VLSI Static Timing Analyzer
 
 [![tests](https://github.com/Manojkaipu/vlsi-static-timing-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/Manojkaipu/vlsi-static-timing-analyzer/actions/workflows/tests.yml)
-![python](https://img.shields.io/badge/python-3.9%2B-blue)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -162,7 +162,7 @@ it takes the slew from the latest-arriving input and scales n-input gates by n/2
 
 ## Quick start
 
-Requires Python 3.9+ and nothing else.
+Requires Python 3.10+ and nothing else.
 
 ```bash
 git clone https://github.com/Manojkaipu/vlsi-static-timing-analyzer.git

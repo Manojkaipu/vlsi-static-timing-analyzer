@@ -9,7 +9,7 @@ description = "Static timing analysis for ISCAS .bench circuits using NLDM looku
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Manoj Kaipu" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["eda", "vlsi", "static-timing-analysis", "nldm", "liberty"]
 classifiers = [
